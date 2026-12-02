@@ -22,26 +22,26 @@ package de.gematik.bbriccs.rest.vzd.search;
 
 import static de.gematik.bbriccs.rest.vzd.search.VzdSearchRequestBuilder.byProfession;
 
-import de.gematik.bbriccs.fhir.vzd.valueset.ProfessionOID;
+import de.gematik.bbriccs.fhir.vzd.valueset.OrganizationProfessionOid;
 
 public interface VzdSearch {
 
   static VzdSearchHealthcareService forAnyPharmacy() {
     return forProfession(
-        ProfessionOID.APOTHEKE_OEFFENTLICH,
-        ProfessionOID.APOTHEKE_KRANKENHAUS,
-        ProfessionOID.APOTHEKE_BW);
+        OrganizationProfessionOid.OEFFENTLICHE_APOTHEKE,
+        OrganizationProfessionOid.KRANKENHAUSAPOTHEKE,
+        OrganizationProfessionOid.BUNDESWEHRAPOTHEKE);
   }
 
   static VzdSearchHealthcareService forPublicPharmacies() {
-    return forProfession(ProfessionOID.APOTHEKE_OEFFENTLICH);
+    return forProfession(OrganizationProfessionOid.OEFFENTLICHE_APOTHEKE);
   }
 
   static VzdSearchHealthcareService forAnyProfession() {
     return forProfession();
   }
 
-  static VzdSearchHealthcareService forProfession(ProfessionOID... profession) {
+  static VzdSearchHealthcareService forProfession(OrganizationProfessionOid... profession) {
     return new VzdSearchHealthcareService(byProfession(profession));
   }
 }

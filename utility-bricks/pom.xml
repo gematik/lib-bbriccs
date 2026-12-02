@@ -6,7 +6,7 @@
     <parent>
         <groupId>de.gematik.bbriccs</groupId>
         <artifactId>bbriccs-parent</artifactId>
-        <version>0.13.0</version>
+        <version>0.14.0</version>
     </parent>
 
     <artifactId>utility-bricks</artifactId>
@@ -22,6 +22,8 @@
         <module>vsdm-check-digit-brick</module>
         <module>vsdm-check-digit-generator-brick</module>
         <module>popp-token-generator-brick</module>
+        <module>gem-tsl-brick</module>
+        <module>oid-brick</module>
     </modules>
 
     <dependencyManagement>
@@ -62,6 +64,16 @@
             <dependency>
                 <groupId>de.gematik.bbriccs</groupId>
                 <artifactId>popp-token-generator-brick</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>de.gematik.bbriccs</groupId>
+                <artifactId>oid-brick</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>de.gematik.bbriccs</groupId>
+                <artifactId>gem-tsl-brick</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

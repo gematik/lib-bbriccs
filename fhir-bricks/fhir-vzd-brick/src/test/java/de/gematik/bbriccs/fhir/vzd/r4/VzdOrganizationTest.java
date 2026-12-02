@@ -23,11 +23,13 @@ package de.gematik.bbriccs.fhir.vzd.r4;
 import static org.junit.jupiter.api.Assertions.*;
 
 import de.gematik.bbriccs.fhir.codec.utils.FhirTest;
+import de.gematik.bbriccs.fhir.coding.exceptions.MissingFieldException;
 import de.gematik.bbriccs.fhir.vzd.VzdFhirCodeFactory;
 import de.gematik.bbriccs.fhir.vzd.util.VzdSummaryPrinter;
 import de.gematik.bbriccs.utils.ResourceLoader;
 import java.util.stream.Stream;
 import lombok.val;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -54,6 +56,13 @@ class VzdOrganizationTest extends FhirTest {
     val resource = this.fhirCodec.decode(content);
     val vzdResource = assertInstanceOf(VzdOrganization.class, resource);
     assertDoesNotThrow(() -> printer.printSummary(vzdResource));
+  }
+
+  @Test
+  void shouldThrowOnMissingValues() {
+    val resource = new VzdOrganization();
+    assertThrows(MissingFieldException.class, resource::getTelematikId);
+    assertThrows(MissingFieldException.class, resource::getProfessionOid);
   }
 
   static Stream<Arguments> getOrganizationExamples() {

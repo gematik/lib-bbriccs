@@ -6,7 +6,7 @@
     <parent>
         <groupId>de.gematik.bbriccs</groupId>
         <artifactId>fhir-comparator-bricks</artifactId>
-        <version>0.13.0</version>
+        <version>0.14.0</version>
     </parent>
 
     <name>FHIR FhirPatch Comparator</name>
@@ -77,7 +77,7 @@
         <dependency>
             <groupId>de.gematik.bbriccs</groupId>
             <artifactId>fhir-comparator-api-brick</artifactId>
-            <version>0.13.0</version>
+            <version>0.14.0</version>
         </dependency>
 
         <!-- required dependencies for HAPI FHIR FhirPatch -->
@@ -165,7 +165,7 @@
                         <!-- maven-javadoc-plugin doesn't support kotlin code -->
                         <groupId>org.jetbrains.dokka</groupId>
                         <artifactId>dokka-maven-plugin</artifactId>
-                        <version>2.2.0</version>
+                        <version>2.3.0</version>
                         <executions>
                             <execution>
                                 <id>javadocJar</id>

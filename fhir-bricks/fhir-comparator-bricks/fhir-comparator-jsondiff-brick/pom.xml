@@ -6,7 +6,7 @@
     <parent>
         <groupId>de.gematik.bbriccs</groupId>
         <artifactId>fhir-comparator-bricks</artifactId>
-        <version>0.13.0</version>
+        <version>0.14.0</version>
     </parent>
 
     <name>FHIR JsonDiff Comparator</name>
@@ -36,6 +36,7 @@
                         <goals>
                             <goal>compile</goal>
                         </goals>
+                      <configuration/>
                     </execution>
                     <execution>
                         <id>test-compile</id>
@@ -45,6 +46,21 @@
                         </goals>
                     </execution>
                 </executions>
+              <dependencies>
+                <dependency>
+                  <groupId>org.jetbrains.kotlin</groupId>
+                  <artifactId>kotlin-maven-lombok</artifactId>
+                  <version>${kotlin.version}</version>
+                </dependency>
+              </dependencies>
+              <configuration>
+                <compilerPlugins>
+                  <plugin>lombok</plugin>
+                </compilerPlugins>
+                <pluginOptions>
+                  <option>lombok:config=${project.basedir}/../../../lombok.config</option>
+                </pluginOptions>
+              </configuration>
             </plugin>
         </plugins>
     </build>
@@ -57,18 +73,19 @@
         <dependency>
             <groupId>de.gematik.bbriccs</groupId>
             <artifactId>fhir-comparator-api-brick</artifactId>
-            <version>0.13.0</version>
+            <version>0.14.0</version>
+        </dependency>
+        <!-- old 2.x jackson is required by json-patch -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>2.23.0</version>
         </dependency>
         <dependency>
             <groupId>io.dogote</groupId>
             <artifactId>json-patch</artifactId>
             <version>1.15</version>
             <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.flipkart.zjsonpatch</groupId>
-            <artifactId>zjsonpatch</artifactId>
-            <version>0.4.16</version>
         </dependency>
     </dependencies>
 
@@ -81,7 +98,7 @@
                         <!-- maven-javadoc-plugin doesn't support kotlin code -->
                         <groupId>org.jetbrains.dokka</groupId>
                         <artifactId>dokka-maven-plugin</artifactId>
-                        <version>2.2.0</version>
+                        <version>2.3.0</version>
                         <executions>
                             <execution>
                                 <id>javadocJar</id>

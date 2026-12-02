@@ -22,7 +22,7 @@ package de.gematik.bbriccs.smartcards;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import de.gematik.bbriccs.crypto.certificate.CertificateTypeOid;
+import de.gematik.bbriccs.oid.CertificateTypeOid;
 import java.util.List;
 import lombok.val;
 import org.junit.jupiter.api.Test;

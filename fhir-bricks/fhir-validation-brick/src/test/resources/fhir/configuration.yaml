@@ -43,6 +43,7 @@
   ignoreCodeSystems:
     - "http://fhir.de/CodeSystem/ifa/pzn"
     - "http://fhir.de/CodeSystem/ask"
+    - "http://snomed.info/sct"
     - "urn:iso:std:iso:3166"
   ignoreValueSets:
     - "urn:ietf:rfc:3986"

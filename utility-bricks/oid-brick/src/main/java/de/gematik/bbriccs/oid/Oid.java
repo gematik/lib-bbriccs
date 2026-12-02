@@ -18,11 +18,10 @@
  * For additional notes and disclaimer from gematik and in case of changes by gematik find details in the "Readme" file.
  */
 
-package de.gematik.bbriccs.crypto.certificate;
+package de.gematik.bbriccs.oid;
 
 import static java.text.MessageFormat.format;
 
-import de.gematik.bbriccs.crypto.exceptions.UnsupportedOidException;
 import java.util.Arrays;
 import java.util.Optional;
 
@@ -39,7 +38,7 @@ public interface Oid {
    * // oid would be "1.2.276.0.76.4
    * }</pre>
    *
-   * @return the OID value as String
+   * @return the numeric OID value as String
    * @see <a
    *     href="https://gemspec.gematik.de/downloads/gemSpec/gemSpec_OID/gemSpec_OID_V3.12.3_Aend.html">gemSpec_OID_V3.12.3_A</a>
    */
@@ -60,9 +59,17 @@ public interface Oid {
    */
   String getDisplay();
 
+  default boolean isNumericallyEqual(Oid other) {
+    return isNumericallyEqual(other.getValue());
+  }
+
+  default boolean isNumericallyEqual(String other) {
+    return this.getValue().equals(other);
+  }
+
   static <O extends Enum<O> & Oid> Optional<O> fromString(Class<O> oidClass, String oid) {
     return Arrays.stream(oidClass.getEnumConstants())
-        .filter(it -> it.getValue().equals(oid))
+        .filter(it -> it.isNumericallyEqual(oid))
         .findFirst();
   }
 

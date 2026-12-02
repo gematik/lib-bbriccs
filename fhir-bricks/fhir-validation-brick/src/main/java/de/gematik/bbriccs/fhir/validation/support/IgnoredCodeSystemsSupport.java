@@ -22,9 +22,10 @@ package de.gematik.bbriccs.fhir.validation.support;
 
 import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.fhir.context.support.ConceptValidationOptions;
+import ca.uhn.fhir.context.support.ValidateCodeRequest;
 import ca.uhn.fhir.context.support.ValidationSupportContext;
+import jakarta.annotation.Nonnull;
 import java.util.*;
-import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
@@ -59,11 +60,11 @@ public class IgnoredCodeSystemsSupport extends BaseValidationSupport {
   public CodeValidationResult validateCode(
       @Nonnull ValidationSupportContext theValidationSupportContext,
       @Nonnull ConceptValidationOptions theOptions,
-      String theCodeSystem,
-      String theCode,
-      String theDisplay,
-      String theValueSetUrl) {
+      @Nonnull ValidateCodeRequest theRequest) {
 
+    val theCodeSystem = theRequest.getCodeSystem();
+    val theCode = theRequest.getCode();
+    val theDisplay = theRequest.getDisplay();
     if (isCodeSystemSupported(theValidationSupportContext, theCodeSystem)) {
       log.info(
           "(validator {}) Skip validation of code {} from system {}",

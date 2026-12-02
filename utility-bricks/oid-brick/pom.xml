@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>de.gematik.bbriccs</groupId>
+    <artifactId>utility-bricks</artifactId>
+    <version>0.14.0</version>
+  </parent>
+
+  <artifactId>oid-brick</artifactId>
+  <name>OID Brick</name>
+  <description>
+    Provides functionality for handling OIDs (Object Identifiers) within the German healthcare telematics infrastructure.
+    Most OIDs encountered here belong to the 1.2.276.0.76 arc (Gesundheitswesen) registered by gematik;
+    this brick therefore ships enumerations of the most common OIDs (e.g. certificate types, profession OIDs,
+    TSL service extensions) so that consumers can reference them by name instead of scattering magic strings.
+  </description>
+
+</project>

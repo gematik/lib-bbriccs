@@ -20,6 +20,8 @@
 
 package de.gematik.bbriccs.crypto.certificate;
 
+import de.gematik.bbriccs.oid.CertificateTypeOid;
+import de.gematik.bbriccs.oid.ProfessionOid;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.cert.*;

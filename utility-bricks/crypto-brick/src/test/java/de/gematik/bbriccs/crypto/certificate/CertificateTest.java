@@ -25,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.gematik.bbriccs.oid.CertificateTypeOid;
+import de.gematik.bbriccs.oid.ProfessionOid;
 import java.security.*;
 import java.security.KeyStore.*;
 import java.security.cert.*;

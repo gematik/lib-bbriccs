@@ -24,17 +24,24 @@ import com.github.fge.jsonpatch.diff.JsonDiff
 import de.gematik.bbriccs.fhir.compare.api.AbstractResourceComparator
 import org.hl7.fhir.r4.model.Parameters
 import org.hl7.fhir.r4.model.Resource
+import com.fasterxml.jackson.databind.ObjectMapper as JacksonV2ObjectMapper
 import tools.jackson.databind.ObjectMapper as JacksonV3ObjectMapper
 
 class JsonPatchComparator : AbstractResourceComparator() {
   private val v3Mapper = JacksonV3ObjectMapper()
+  private val v2Mapper = JacksonV2ObjectMapper()
 
   override fun compare(actual: Resource, expected: Resource): Parameters {
     val actualJson = toCanonicalJsonNode(actual)
     val expectedJson = toCanonicalJsonNode(expected)
 
+    // cast Jackson V3 -> Jackson V2
+    val actualJsonV2 = v2Mapper.readTree(actualJson.toString())
+    val expectedJsonV2 = v2Mapper.readTree(expectedJson.toString())
+
     // JsonDiff returns only Jackson V2 JsonNode
-    val jsonNodeV2 = JsonDiff.asJson(actualJson, expectedJson)
+    val jsonNodeV2 = JsonDiff.asJson(actualJsonV2, expectedJsonV2)
+
     // cast Jackson V2 -> Jackson V3
     val jsonNodeV3 = v3Mapper.readTree(jsonNodeV2.toString())
     val parameters = JsonDiffToParametersBuilder.build(jsonNodeV3)

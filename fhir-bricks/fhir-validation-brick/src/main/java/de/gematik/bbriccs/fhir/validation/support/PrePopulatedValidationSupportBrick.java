@@ -24,7 +24,6 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.fhir.context.RuntimeResourceDefinition;
-import ca.uhn.fhir.context.support.ConceptValidationOptions;
 import ca.uhn.fhir.context.support.IValidationSupport;
 import ca.uhn.fhir.context.support.ValidationSupportContext;
 import ca.uhn.fhir.util.ILockable;
@@ -44,8 +43,6 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.apache.commons.compress.utils.Sets;
 import org.apache.commons.lang3.Validate;
-import org.checkerframework.checker.nullness.qual.NonNull;
-import org.hl7.fhir.common.hapi.validation.support.BaseValidationSupport;
 import org.hl7.fhir.instance.model.api.IBase;
 import org.hl7.fhir.instance.model.api.IBaseResource;
 import org.hl7.fhir.instance.model.api.IPrimitiveType;
@@ -58,15 +55,14 @@ import org.hl7.fhir.r4.model.ValueSet;
  * collection of validation resources to be used by the validator.
  */
 @Slf4j
-public class PrePopulatedValidationSupportBrick extends BaseValidationSupport
-    implements IValidationSupport, ILockable {
+public class PrePopulatedValidationSupportBrick extends BaseBValidationSupport
+    implements ILockable {
 
   private static final String STRUCT_DEF = "StructureDefinition";
   private static final String VALUE_SET = "ValueSet";
   private static final String CODE_SYSTEM = "CodeSystem";
   private static final String SEARCH_PARAMETER = "SearchParameter";
 
-  private final ProfileDto profile;
   private final Map<String, IBaseResource> myUrlToCodeSystems;
   private final Map<String, IBaseResource> myUrlToStructureDefinitions;
   private final Map<String, IBaseResource> myUrlToSearchParameters;
@@ -110,14 +106,14 @@ public class PrePopulatedValidationSupportBrick extends BaseValidationSupport
       Map<String, IBaseResource> theUrlToCodeSystems,
       Map<String, IBaseResource> theUrlToSearchParameters,
       Map<String, byte[]> theBinaries) {
-    super(theFhirContext);
+    super(theFhirContext, profile);
     Validate.notNull(theFhirContext, "theFhirContext must not be null");
     Validate.notNull(theUrlToStructureDefinitions, "theStructureDefinitions must not be null");
     Validate.notNull(theUrlToValueSets, "theValueSets must not be null");
     Validate.notNull(theUrlToCodeSystems, "theCodeSystems must not be null");
     Validate.notNull(theUrlToSearchParameters, "theSearchParameters must not be null");
     Validate.notNull(theBinaries, "theBinaries must not be null");
-    this.profile = profile;
+
     myUrlToStructureDefinitions = theUrlToStructureDefinitions;
     myStructureDefinitions =
         theUrlToStructureDefinitions.values().stream()
@@ -372,97 +368,6 @@ public class PrePopulatedValidationSupportBrick extends BaseValidationSupport
     if (b != null) logValidationEvent("Matched", "Binary", theBinaryKey);
 
     return b;
-  }
-
-  private void logValidationEvent(String event, String type, String input) {
-    log.debug("-> {} {} {} in {}  [{}]", event, type, input, profile, this);
-  }
-
-  /**
-   * Validates that the given code exists and if possible returns a display name. This method is
-   * called to check codes which are found in "example" binding fields (e.g. <code>Observation.code
-   * </code>) in the default profile.
-   *
-   * @param theValidationSupportContext The validation support module will be passed in to this
-   *     method. This is convenient in cases where the operation needs to make calls to other method
-   *     in the support chain, so that they can be passed through the entire chain. Implementations
-   *     of this interface may always safely ignore this parameter.
-   * @param theOptions
-   * @param theCodeSystem The code system, e.g. "<code>http://loinc.org</code>"
-   * @param theCode The code, e.g. "<code>1234-5</code>"
-   * @param theDisplay The display name, if it should also be validated
-   * @param theValueSet The ValueSet to validate against. Must not be null, and must be a ValueSet
-   *     resource.
-   * @return Returns a validation result object, or <code>null</code> if this validation support
-   *     module can not handle this kind of request
-   */
-  @Override
-  public IValidationSupport.CodeValidationResult validateCodeInValueSet(
-      ValidationSupportContext theValidationSupportContext,
-      ConceptValidationOptions theOptions,
-      String theCodeSystem,
-      String theCode,
-      String theDisplay,
-      @NonNull IBaseResource theValueSet) {
-
-    if (theValueSet instanceof ValueSet vs) {
-      /*
-        whenever a CodeSystem gets "ignored" e.g. by IgnoreCodeSystemSupport, we end up getting the code to validate
-         embedded within the ValueSet's ConceptSet. So when talking about "ignoring a CodeSystem" we actually validate the code against itself here.
-         This is a workaround to make "ignore" codes from a ValueSet which belong to CodeSystems ignored by e.g. IgnoreCodeSystemSupport.
-
-         Step 1: try to validate code normally with pre-populated
-         if that fails, try to find the code in the ValueSet's compose/include/concept list
-      */
-      val superResult =
-          Optional.ofNullable(
-              super.validateCodeInValueSet(
-                  theValidationSupportContext,
-                  theOptions,
-                  theCodeSystem,
-                  theCode,
-                  theDisplay,
-                  theValueSet));
-      if (superResult.isPresent()) {
-        logValidationEvent("CodeValidationSuper", vs.getUrl(), superResult.get().getCode());
-        return superResult.get();
-      }
-
-      val includedConceptResult =
-          vs.getCompose().getInclude().stream()
-              //          .filter(it -> it.getSystem() != null &&
-              // it.getSystem().equals(theCodeSystem)) // sometimes the system is null here
-              .flatMap(it -> it.getConcept().stream())
-              .filter(it -> theCode.equals(it.getCode()))
-              .map(it -> new CodeValidationResult().setCode(theCode).setDisplay(theDisplay))
-              .findFirst()
-              .orElseGet(
-                  () ->
-                      this.validateCode(
-                          theValidationSupportContext,
-                          theOptions,
-                          theCodeSystem,
-                          theCode,
-                          theDisplay,
-                          vs.getUrl()));
-
-      if (includedConceptResult != null)
-        logValidationEvent(
-            "CodeValidationIncludedConcept", vs.getUrl(), String.valueOf(includedConceptResult));
-      else
-        log.trace(
-            "Code {} from system {} not found in ValueSet {} during validation in {}",
-            theCode,
-            theCodeSystem,
-            vs.getUrl(),
-            profile);
-
-      return includedConceptResult;
-    }
-
-    // this should never happen because theValueSet MUST be always a Value
-    return super.validateCodeInValueSet(
-        theValidationSupportContext, theOptions, theCodeSystem, theCode, theDisplay, theValueSet);
   }
 
   @Override

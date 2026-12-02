@@ -21,8 +21,10 @@
 package de.gematik.bbriccs.fhir.vzd.r4;
 
 import ca.uhn.fhir.model.api.annotation.ResourceDef;
+import de.gematik.bbriccs.fhir.coding.exceptions.MissingFieldException;
+import de.gematik.bbriccs.fhir.de.DeBasisProfilNamingSystem;
 import de.gematik.bbriccs.fhir.de.value.TelematikID;
-import de.gematik.bbriccs.fhir.vzd.valueset.ProfessionOID;
+import de.gematik.bbriccs.fhir.vzd.valueset.OrganizationProfessionOid;
 import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Organization;
 
@@ -36,14 +38,20 @@ public class VzdOrganization extends Organization {
         .filter(TelematikID::matches)
         .map(TelematikID::from)
         .findFirst()
-        .orElseThrow();
+        .orElseThrow(
+            () ->
+                new MissingFieldException(
+                    VzdOrganization.class, DeBasisProfilNamingSystem.TELEMATIK_ID_SID));
   }
 
-  public ProfessionOID getProfessionOID() {
+  public OrganizationProfessionOid getProfessionOid() {
     return this.getType().stream()
-        .filter(ProfessionOID::matches)
-        .map(ProfessionOID::from)
+        .filter(OrganizationProfessionOid::matches)
+        .map(OrganizationProfessionOid::from)
         .findFirst()
-        .orElse(ProfessionOID.EMPTY);
+        .orElseThrow(
+            () ->
+                new MissingFieldException(
+                    VzdOrganization.class, OrganizationProfessionOid.CODE_SYSTEM));
   }
 }

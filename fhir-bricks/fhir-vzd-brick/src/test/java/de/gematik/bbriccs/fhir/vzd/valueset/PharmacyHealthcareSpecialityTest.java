@@ -31,7 +31,7 @@ class PharmacyHealthcareSpecialityTest {
 
   @Test
   void shouldThrowOnDecodingFromInvalidCoding() {
-    val coding = ProfessionOID.APOTHEKE_OEFFENTLICH.asCoding();
+    val coding = OrganizationProfessionOid.OEFFENTLICHE_APOTHEKE.asCoding();
     assertThrows(InvalidValueSetException.class, () -> PharmacyHealthcareSpeciality.from(coding));
 
     // just for coverage

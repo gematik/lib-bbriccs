@@ -23,7 +23,7 @@ package de.gematik.bbriccs.smartcards;
 import static java.text.MessageFormat.format;
 
 import de.gematik.bbriccs.crypto.CryptoSystem;
-import de.gematik.bbriccs.crypto.certificate.ProfessionOid;
+import de.gematik.bbriccs.oid.ProfessionOid;
 import de.gematik.bbriccs.smartcards.cfg.SmartcardConfigDto;
 import de.gematik.bbriccs.smartcards.exceptions.SmartCardKeyNotFoundException;
 import java.util.List;
