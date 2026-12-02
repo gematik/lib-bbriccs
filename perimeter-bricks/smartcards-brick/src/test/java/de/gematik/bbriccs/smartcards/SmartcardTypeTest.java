@@ -23,7 +23,7 @@ package de.gematik.bbriccs.smartcards;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import de.gematik.bbriccs.crypto.certificate.CertificateTypeOid;
+import de.gematik.bbriccs.oid.CertificateTypeOid;
 import de.gematik.bbriccs.smartcards.cfg.SmartcardConfigDto;
 import de.gematik.bbriccs.smartcards.exceptions.InvalidSmartcardTypeException;
 import java.util.List;

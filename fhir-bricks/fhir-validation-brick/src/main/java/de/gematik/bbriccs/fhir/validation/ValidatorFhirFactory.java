@@ -60,8 +60,8 @@ import org.hl7.fhir.utilities.npm.NpmPackage;
 public class ValidatorFhirFactory {
 
   static {
-    /* this will force HAPI to produce error messages in english; by that we can filter messages reliably */
-    Locale.setDefault(new Locale("en", "DE"));
+    /* this will force HAPI to produce error messages in English; by that we can filter messages reliably */
+    Locale.setDefault(Locale.of("en", "DE"));
   }
 
   private ValidatorFhirFactory() {
@@ -79,7 +79,7 @@ public class ValidatorFhirFactory {
       throw new FhirConfigurationException(
           "FHIR Configuration does not contain any profile settings");
     } else if (profileSettings.size() == 1) {
-      return createSingleProfileValidator(profileSettings.get(0), cache);
+      return createSingleProfileValidator(profileSettings.getFirst(), cache);
     }
 
     val validators =
@@ -270,24 +270,30 @@ public class ValidatorFhirFactory {
     private <T extends IBaseResource> void addResource(T resource) {
       val typeName = resource.fhirType();
       boolean added = true;
-      if (resource instanceof StructureDefinition structureDefinition) {
-        val key = structureDefinition.getUrl();
-        this.structureDefinitions.put(key, structureDefinition);
-      } else if (resource instanceof NamingSystem namingSystem) {
-        val key = namingSystem.getUniqueId().get(0).getValue();
-        this.namingSystems.put(key, namingSystem);
-      } else if (resource instanceof CodeSystem codeSystem) {
-        val key = codeSystem.getUrl();
-        this.codeSystems.put(key, codeSystem);
-      } else if (resource instanceof ValueSet valueSet) {
-        val key = valueSet.getUrl();
-        this.valueSets.put(key, valueSet);
-      } else {
-        added = false;
-        log.trace(
-            "\tProfile-Resource of type {} ({}) is omitted",
-            typeName,
-            resource.getClass().getSimpleName());
+      switch (resource) {
+        case StructureDefinition structureDefinition -> {
+          val key = structureDefinition.getUrl();
+          this.structureDefinitions.put(key, structureDefinition);
+        }
+        case NamingSystem namingSystem -> {
+          val key = namingSystem.getUniqueId().getFirst().getValue();
+          this.namingSystems.put(key, namingSystem);
+        }
+        case CodeSystem codeSystem -> {
+          val key = codeSystem.getUrl();
+          this.codeSystems.put(key, codeSystem);
+        }
+        case ValueSet valueSet -> {
+          val key = valueSet.getUrl();
+          this.valueSets.put(key, valueSet);
+        }
+        default -> {
+          added = false;
+          log.trace(
+              "\tProfile-Resource of type {} ({}) is omitted",
+              typeName,
+              resource.getClass().getSimpleName());
+        }
       }
 
       if (added) {

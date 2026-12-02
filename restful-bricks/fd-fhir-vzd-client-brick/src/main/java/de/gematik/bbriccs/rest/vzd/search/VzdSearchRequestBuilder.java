@@ -22,7 +22,7 @@ package de.gematik.bbriccs.rest.vzd.search;
 
 import static java.text.MessageFormat.format;
 
-import de.gematik.bbriccs.fhir.vzd.valueset.ProfessionOID;
+import de.gematik.bbriccs.fhir.vzd.valueset.OrganizationProfessionOid;
 import de.gematik.bbriccs.rest.fd.query.QueryParameter;
 import de.gematik.bbriccs.rest.fd.query.SearchQueryParameter;
 import java.util.Arrays;
@@ -31,9 +31,11 @@ import lombok.val;
 
 public interface VzdSearchRequestBuilder {
 
-  static QueryParameter byProfession(ProfessionOID... professions) {
+  static QueryParameter byProfession(OrganizationProfessionOid... professions) {
     val professionOids =
-        Arrays.stream(professions).map(ProfessionOID::getCode).collect(Collectors.joining(","));
+        Arrays.stream(professions)
+            .map(OrganizationProfessionOid::getCode)
+            .collect(Collectors.joining(","));
 
     return new SearchQueryParameter("organization.type", professionOids);
   }

@@ -22,20 +22,34 @@ package de.gematik.bbriccs.fhir.vzd.valueset;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import de.gematik.bbriccs.fhir.coding.exceptions.InvalidValueSetException;
 import de.gematik.bbriccs.fhir.vzd.VzdCodeSystem;
+import de.gematik.bbriccs.oid.ProfessionOid;
 import lombok.val;
 import org.hl7.fhir.r4.model.CodeableConcept;
 import org.junit.jupiter.api.Test;
 
-class ProfessionOIDTest {
+class OrganizationProfessionOidTest {
 
   @Test
   void shouldReturnEmptyOnMissingCoding() {
     val cc = new CodeableConcept();
-    val poid = assertDoesNotThrow(() -> ProfessionOID.from(cc));
-    assertEquals(ProfessionOID.EMPTY, poid);
+    assertThrows(InvalidValueSetException.class, () -> OrganizationProfessionOid.from(cc));
+  }
+
+  @Test
+  void shouldParseFromGenericProfessionOid() {
+    val poid = ProfessionOid.KRANKENHAUSAPOTHEKE;
+    val opoid = assertDoesNotThrow(() -> OrganizationProfessionOid.from(poid));
+    assertEquals(poid.getValue(), opoid.getCode());
 
     // just for coverage
-    assertEquals(VzdCodeSystem.ORG_PROFESSION_OID, poid.getCodeSystem());
+    assertEquals(VzdCodeSystem.ORG_PROFESSION_OID, opoid.getCodeSystem());
+  }
+
+  @Test
+  void shouldParseToUnknownOnMissingProfessionOid() {
+    val poid = ProfessionOid.BS_FRISOER;
+    assertThrows(InvalidValueSetException.class, () -> OrganizationProfessionOid.from(poid));
   }
 }

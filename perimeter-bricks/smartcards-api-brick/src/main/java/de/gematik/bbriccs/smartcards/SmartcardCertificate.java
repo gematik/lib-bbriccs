@@ -21,8 +21,8 @@
 package de.gematik.bbriccs.smartcards;
 
 import de.gematik.bbriccs.crypto.CryptoSystem;
-import de.gematik.bbriccs.crypto.certificate.CertificateTypeOid;
 import de.gematik.bbriccs.crypto.certificate.X509CertificateWrapper;
+import de.gematik.bbriccs.oid.CertificateTypeOid;
 import java.io.InputStream;
 import java.security.KeyStore;
 import java.security.PrivateKey;

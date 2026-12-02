@@ -20,8 +20,6 @@
 
 package de.gematik.bbriccs.fhir.compare.api
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonNull
@@ -29,6 +27,8 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import org.hl7.fhir.r4.formats.IParser
 import org.hl7.fhir.r4.model.Resource
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
 import kotlin.collections.component1
 import kotlin.collections.component2
 

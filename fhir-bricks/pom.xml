@@ -6,7 +6,7 @@
   <parent>
     <groupId>de.gematik.bbriccs</groupId>
     <artifactId>bbriccs-parent</artifactId>
-    <version>0.13.0</version>
+    <version>0.14.0</version>
   </parent>
 
   <artifactId>fhir-bricks</artifactId>
@@ -143,6 +143,11 @@
         <artifactId>unit-test-utility-brick</artifactId>
         <version>${project.version}</version>
         <scope>test</scope>
+      </dependency>
+      <dependency>
+        <groupId>de.gematik.bbriccs</groupId>
+        <artifactId>oid-brick</artifactId>
+        <version>${project.version}</version>
       </dependency>
 
       <dependency>

@@ -23,7 +23,7 @@ package de.gematik.bbriccs.smartcards.exceptions;
 import static java.text.MessageFormat.format;
 
 import de.gematik.bbriccs.crypto.CryptoSystem;
-import de.gematik.bbriccs.crypto.certificate.CertificateTypeOid;
+import de.gematik.bbriccs.oid.CertificateTypeOid;
 import de.gematik.bbriccs.smartcards.Smartcard;
 import java.util.List;
 

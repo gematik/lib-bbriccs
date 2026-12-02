@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>de.gematik.bbriccs</groupId>
+    <artifactId>utility-bricks</artifactId>
+    <version>0.14.0</version>
+  </parent>
+
+  <artifactId>gem-tsl-brick</artifactId>
+  <name>PKI Brick</name>
+  <description>
+    A thin wrapper around gemLibPki, gematik's reference implementation for TI PKI operations such as TSL parsing and certificate validation.
+    gemLibPki builds on the EU DSS libraries (dss-bom), which are also used by the softkon-service-brick.
+    This brick pins both to a single, verified DSS version so that gemLibPki, the DSS libraries and the softkon-service-brick remain binary compatible
+    on a shared classpath, and exposes small convenience helpers (e.g. filtering TSL CA certificates by extension OID) for consuming test suites.
+  </description>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>eu.europa.ec.joinup.sd-dss</groupId>
+        <artifactId>dss-bom</artifactId>
+        <version>${version.dss}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>de.gematik.pki</groupId>
+        <artifactId>gemLibPki</artifactId>
+        <version>6.1.0</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+        <groupId>de.gematik.pki</groupId>
+        <artifactId>gemLibPki</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>de.gematik.bbriccs</groupId>
+      <artifactId>oid-brick</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>de.gematik.bbriccs</groupId>
+      <artifactId>resource-loader-brick</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>de.gematik.bbriccs</groupId>
+      <artifactId>crypto-brick</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+</project>

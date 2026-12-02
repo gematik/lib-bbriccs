@@ -23,7 +23,6 @@ package de.gematik.bbriccs.fhir.validation.support;
 import static java.text.MessageFormat.format;
 
 import ca.uhn.fhir.context.FhirContext;
-import ca.uhn.fhir.context.support.IValidationSupport;
 import ca.uhn.fhir.context.support.ValidationSupportContext;
 import de.gematik.bbriccs.fhir.coding.version.VersionUtil;
 import de.gematik.bbriccs.fhir.conf.ProfileDto;
@@ -38,10 +37,7 @@ import org.hl7.fhir.r4.model.StructureDefinition;
 import org.hl7.fhir.r4.model.ValueSet;
 
 @Slf4j
-public class ProfileValidationSupport implements IValidationSupport {
-
-  private final FhirContext ctx;
-  private final ProfileDto profile;
+public class ProfileValidationSupport extends BaseBValidationSupport {
 
   private final Map<String, StructureDefinition> structureDefinitions;
   private final Map<String, NamingSystem> namingSystems; // NOSONAR this might be required
@@ -50,16 +46,14 @@ public class ProfileValidationSupport implements IValidationSupport {
 
   @SneakyThrows
   public ProfileValidationSupport(
-      FhirContext ctx,
+      FhirContext myCtx,
       ProfileDto profile,
       Map<String, StructureDefinition> structureDefinitions,
       Map<String, NamingSystem> namingSystems,
       Map<String, CodeSystem> codeSystems,
       Map<String, ValueSet> valueSets) {
-
+    super(myCtx, profile);
     log.trace("Instantiate ValidationSupport for {}", profile);
-    this.ctx = ctx;
-    this.profile = profile;
 
     if (this.profile.getCanonicalClaims().isEmpty()) {
       log.warn(
@@ -82,11 +76,6 @@ public class ProfileValidationSupport implements IValidationSupport {
   public String getName() {
     return format(
         "ProfileValidationSupport[{0}:{1}]", this.profile.getName(), this.profile.getVersion());
-  }
-
-  @Override
-  public FhirContext getFhirContext() {
-    return this.ctx;
   }
 
   @Override

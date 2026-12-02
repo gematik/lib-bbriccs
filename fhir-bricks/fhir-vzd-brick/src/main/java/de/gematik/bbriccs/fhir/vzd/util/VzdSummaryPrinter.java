@@ -51,7 +51,7 @@ public class VzdSummaryPrinter {
   public static String getSummary(VzdOrganization organization) {
     return format(
         "{0}: {1} ({2})",
-        organization.getProfessionOID().getDisplay(),
+        organization.getProfessionOid().getDisplay(),
         organization.getName(),
         organization.getTelematikId().getValue());
   }

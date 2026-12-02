@@ -23,7 +23,7 @@ package de.gematik.bbriccs.smartcards;
 import static org.junit.jupiter.api.Assertions.*;
 
 import de.gematik.bbriccs.crypto.CryptoSystem;
-import de.gematik.bbriccs.crypto.certificate.CertificateTypeOid;
+import de.gematik.bbriccs.oid.CertificateTypeOid;
 import de.gematik.bbriccs.smartcards.exceptions.SmartCardKeyNotFoundException;
 import java.util.List;
 import lombok.val;

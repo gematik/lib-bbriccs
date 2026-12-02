@@ -4,12 +4,5 @@
   "ignorePaths": [
     "**/fhir/profiles/**"
   ],
-  "labels": ["dependencies"],
-  "packageRules": [
-    {
-      "matchManagers": ["maven"],
-      "matchPackageNames": ["eu.europa.ec.joinup.sd-dss:dss-bom"],
-      "enabled": false
-    }
-  ]
+  "labels": ["dependencies"]
 }

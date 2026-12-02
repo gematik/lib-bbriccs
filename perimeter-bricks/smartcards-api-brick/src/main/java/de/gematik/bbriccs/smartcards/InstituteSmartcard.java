@@ -21,8 +21,8 @@
 package de.gematik.bbriccs.smartcards;
 
 import de.gematik.bbriccs.crypto.CryptoSystem;
-import de.gematik.bbriccs.crypto.certificate.CertificateTypeOid;
-import de.gematik.bbriccs.crypto.certificate.ProfessionOid;
+import de.gematik.bbriccs.oid.CertificateTypeOid;
+import de.gematik.bbriccs.oid.ProfessionOid;
 
 public interface InstituteSmartcard extends Smartcard {
 

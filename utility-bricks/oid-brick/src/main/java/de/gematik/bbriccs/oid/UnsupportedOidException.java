@@ -18,7 +18,7 @@
  * For additional notes and disclaimer from gematik and in case of changes by gematik find details in the "Readme" file.
  */
 
-package de.gematik.bbriccs.crypto.exceptions;
+package de.gematik.bbriccs.oid;
 
 public class UnsupportedOidException extends RuntimeException {
 

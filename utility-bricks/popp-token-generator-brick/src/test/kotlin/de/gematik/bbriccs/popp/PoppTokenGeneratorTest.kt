@@ -20,7 +20,7 @@
 
 package de.gematik.bbriccs.popp
 
-import de.gematik.bbriccs.crypto.certificate.ProfessionOid
+import de.gematik.bbriccs.oid.ProfessionOid
 import de.gematik.bbriccs.smartcards.Egk
 import de.gematik.bbriccs.smartcards.SmcB
 import org.jose4j.lang.InvalidKeyException

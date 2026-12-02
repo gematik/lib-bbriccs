@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.gematik.bbriccs.fhir.de.value.IKNR;
 import de.gematik.bbriccs.fhir.de.value.TelematikID;
-import de.gematik.bbriccs.fhir.vzd.valueset.ProfessionOID;
+import de.gematik.bbriccs.fhir.vzd.valueset.OrganizationProfessionOid;
 import de.gematik.bbriccs.rest.HttpRequestMethod;
 import lombok.val;
 import org.junit.jupiter.api.Test;
@@ -44,9 +44,13 @@ class VzdSearchTest {
     assertNotNull(req.getRequestBody());
     assertEquals(HttpRequestMethod.GET, req.getMethod());
     assertEquals("/search/HealthcareService", req.getFhirResource());
-    assertTrue(req.getRequestLocator().contains(ProfessionOID.APOTHEKE_OEFFENTLICH.getCode()));
-    assertTrue(req.getRequestLocator().contains(ProfessionOID.APOTHEKE_KRANKENHAUS.getCode()));
-    assertTrue(req.getRequestLocator().contains(ProfessionOID.APOTHEKE_BW.getCode()));
+    assertTrue(
+        req.getRequestLocator()
+            .contains(OrganizationProfessionOid.OEFFENTLICHE_APOTHEKE.getCode()));
+    assertTrue(
+        req.getRequestLocator().contains(OrganizationProfessionOid.KRANKENHAUSAPOTHEKE.getCode()));
+    assertTrue(
+        req.getRequestLocator().contains(OrganizationProfessionOid.BUNDESWEHRAPOTHEKE.getCode()));
 
     // default query parameters
     assertTrue(req.getRequestLocator().contains("organization.active=true"));
@@ -57,9 +61,13 @@ class VzdSearchTest {
   void shouldCreateSearchRequestForPublicPharmacyOnly() {
     val req = VzdSearch.forPublicPharmacies().build();
 
-    assertTrue(req.getRequestLocator().contains(ProfessionOID.APOTHEKE_OEFFENTLICH.getCode()));
-    assertFalse(req.getRequestLocator().contains(ProfessionOID.APOTHEKE_KRANKENHAUS.getCode()));
-    assertFalse(req.getRequestLocator().contains(ProfessionOID.APOTHEKE_BW.getCode()));
+    assertTrue(
+        req.getRequestLocator()
+            .contains(OrganizationProfessionOid.OEFFENTLICHE_APOTHEKE.getCode()));
+    assertFalse(
+        req.getRequestLocator().contains(OrganizationProfessionOid.KRANKENHAUSAPOTHEKE.getCode()));
+    assertFalse(
+        req.getRequestLocator().contains(OrganizationProfessionOid.BUNDESWEHRAPOTHEKE.getCode()));
   }
 
   @Test

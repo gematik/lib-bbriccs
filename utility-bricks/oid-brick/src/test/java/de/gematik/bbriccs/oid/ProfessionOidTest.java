@@ -18,12 +18,12 @@
  * For additional notes and disclaimer from gematik and in case of changes by gematik find details in the "Readme" file.
  */
 
-package de.gematik.bbriccs.crypto.certificate;
+package de.gematik.bbriccs.oid;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import de.gematik.bbriccs.crypto.exceptions.UnsupportedOidException;
 import lombok.val;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 class ProfessionOidTest {
@@ -36,8 +36,8 @@ class ProfessionOidTest {
   @Test
   void shouldFindMatchProfessionOid() {
     val oidValue = "1.2.276.0.76.4.50";
-    val oid = assertDoesNotThrow(() -> ProfessionOid.fromStringOrThrow(oidValue));
-    assertEquals(ProfessionOid.PRAXIS_ARZT, oid);
+    val oid = Assertions.assertDoesNotThrow(() -> ProfessionOid.fromStringOrThrow(oidValue));
+    assertEquals(ProfessionOid.BS_ARZT, oid);
 
     assertEquals(oidValue, oid.getValue());
   }

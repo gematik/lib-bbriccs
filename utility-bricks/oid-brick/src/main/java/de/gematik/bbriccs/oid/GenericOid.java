@@ -18,30 +18,16 @@
  * For additional notes and disclaimer from gematik and in case of changes by gematik find details in the "Readme" file.
  */
 
-package de.gematik.bbriccs.crypto.certificate;
+package de.gematik.bbriccs.oid;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
-import java.util.*;
-import org.junit.jupiter.api.*;
-
-class CertificateTypeOidTest {
-
-  @Test
-  void walkThroughLiterals() {
-    Arrays.stream(CertificateTypeOid.values()).forEach(x -> assertNotNull(x.toString()));
+public record GenericOid(String value, String display) implements Oid {
+  @Override
+  public String getValue() {
+    return value;
   }
 
-  @Test
-  void shouldReturnCorrectOid() {
-    assertEquals(
-        CertificateTypeOid.OID_EGK_AUT,
-        CertificateTypeOid.getByOid("1.2.276.0.76.4.70").orElseThrow());
-  }
-
-  @Test
-  void shouldReturnCertTypeLiteral() {
-    assertEquals("C.CH.AUT", CertificateTypeOid.OID_EGK_AUT.getDisplay());
+  @Override
+  public String getDisplay() {
+    return display;
   }
 }
